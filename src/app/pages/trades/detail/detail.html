@@ -1,0 +1,74 @@
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<div class="flex justify-center p-4">
+    @if (loading()) {
+        <i class="pi pi-spin pi-spinner text-4xl text-primary"></i>
+    } @else {
+        <p-card [header]="'Trade Detail: ' + tradeId" [style]="{ width: '500px' }">
+            <div class="flex justify-between items-center mb-6">
+                <p-tag [value]="orderForm.get('side')?.value | uppercase" [severity]="orderForm.get('side')?.value === 'buy' ? 'success' : 'warn'"></p-tag>
+                <p-tag [value]="orderForm.get('status')?.value" [severity]="getSeverity(orderForm.get('status')?.value)"></p-tag>
+            </div>
+
+            <form [formGroup]="orderForm" (ngSubmit)="onUpdate()" class="flex flex-col gap-4">
+
+                <div class="flex flex-col gap-2">
+                    <label for="pair" class="font-bold text-sm">Trading Pair</label>
+                    <input pInputText id="pair" formControlName="pair" class="w-full" placeholder="Readonly pair" />
+                    <small class="text-slate-500">Pair cannot be modified after creation.</small>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-2">
+                        <label for="type" class="font-bold text-sm">Order Type</label>
+                        <input pInputText id="type" formControlName="type" class="w-full capitalize" />
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="amount" class="font-bold text-sm">Amount</label>
+                        <p-inputNumber id="amount" inputId="amount" formControlName="amount" [minFractionDigits]="2" [maxFractionDigits]="2"
+                            placeholder="0.00" class="w-full"></p-inputNumber>
+                        @if (orderForm.get('amount')?.invalid && orderForm.get('amount')?.dirty) {
+                            <small class="p-error">Valid amount is required.</small>
+                        }
+                    </div>
+                </div>
+
+                @if (orderForm.get('type')?.value !== 'market') {
+                    <div class="flex flex-col gap-2">
+                        <label for="price" class="font-bold text-sm">Price</label>
+                        <p-inputNumber id="price" inputId="price" formControlName="price" [minFractionDigits]="2" [maxFractionDigits]="5"
+                            placeholder="0.00000" class="w-full"></p-inputNumber>
+                    </div>
+                }
+
+                <div class="grid grid-cols-2 gap-4 mt-2 border-t pt-4 text-xs text-slate-500">
+                    <div class="flex flex-col gap-1">
+                        <span class="font-semibold">Created At</span>
+                        <span>{{ orderForm.get('createdAt')?.value | date: 'medium' }}</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <span class="font-semibold">Updated At</span>
+                        <span>{{ orderForm.get('updatedAt')?.value | date: 'medium' }}</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-3 mt-6 border-t pt-4">
+                    <div class="flex justify-between">
+                        <p-button label="Delete Order"
+                                  icon="pi pi-trash"
+                                  severity="danger"
+                                  variant="text"
+                                  (onClick)="onDelete()">
+                        </p-button>
+
+                        <div class="flex gap-2">
+                            <p-button label="Back" severity="secondary" routerLink="/trades"></p-button>
+                            <p-button label="Save Changes" type="submit" [disabled]="orderForm.invalid || orderForm.pristine"></p-button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </p-card>
+    }
+</div>

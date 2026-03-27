@@ -1,0 +1,59 @@
+<div class="card">
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-2xl font-bold text-primary">Trade Orders</h2>
+        <p-button label="New Order" icon="pi pi-plus" routerLink="/trades/new"></p-button>
+    </div>
+
+    <div class="card">
+      <p-table [value]="trades()" [tableStyle]="{ 'min-width': '50rem' }">
+          <ng-template pTemplate="header">
+              <tr>
+                  <th scope="col">Pair</th>
+                  <th scope="col">Side</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Amount</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Actions</th>
+              </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-trade>
+              <tr>
+                  <td>{{ trade.pair }}</td>
+                  <td>
+                      <p-tag
+                        [value]="trade.side | uppercase"
+                        [severity]="trade.side === 'buy' ? 'success' : 'warn'"
+                      ></p-tag>
+                  </td>
+                  <td>{{ trade.type | titlecase }}</td>
+                  <td>{{ trade.amount | number: '1.2-2' }}</td>
+                  <td>{{ trade.price | number: '1.2-5' }}</td>
+                  <td>
+                      <p-tag
+                        [value]="trade.status"
+                        [severity]="getSeverity(trade.status)"
+                      ></p-tag>
+                  </td>
+                  <td>{{ trade.createdAt | date: 'short' }}</td>
+                  <td>
+                      <p-button
+                        icon="pi pi-eye"
+                        [routerLink]="['/trades', trade.id]"
+                        severity="secondary"
+                        [rounded]="true"
+                        variant="text"
+                        aria-label="View Details"
+                      ></p-button>
+                  </td>
+              </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+              <tr>
+                  <td colspan="8" class="text-center p-4">No trades found.</td>
+              </tr>
+          </ng-template>
+      </p-table>
+    </div>
+</div>

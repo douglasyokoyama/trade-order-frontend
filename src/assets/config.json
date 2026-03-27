@@ -1,0 +1,7 @@
+{
+  "apis": {
+    "default": "http://localhost:3000",
+    "trade_orders": "http://localhost:3000",
+    "trade_orders_key": "RUNTIME_KEY_FROM_SERVER"
+  }
+}

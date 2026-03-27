@@ -1,0 +1,50 @@
+<div class="flex justify-center p-4">
+    <p-card header="Create New Trade Order" [style]="{ width: '450px' }">
+        <form [formGroup]="orderForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+
+            <div class="flex flex-col gap-2">
+                <label for="pair">Trading Pair</label>
+                <p-select id="pair" [options]="pairs" formControlName="pair" class="w-full"></p-select>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <label for="side">Side</label>
+                <p-select id="side" [options]="sides" formControlName="side" class="w-full"></p-select>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <label for="type">Order Type</label>
+                <p-select id="type" [options]="types" formControlName="type" class="w-full"></p-select>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <label for="amount">Amount (Max 2 decimals)</label>
+                <p-inputNumber id="amount" formControlName="amount" [minFractionDigits]="2" [maxFractionDigits]="2"
+                    placeholder="0.00" class="w-full"></p-inputNumber>
+                @if (orderForm.get('amount')?.invalid && orderForm.get('amount')?.dirty) {
+                    <small class="p-error">
+                        Amount must be greater than 0.
+                    </small>
+                }
+            </div>
+
+            @if (orderForm.get('type')?.value !== 'market') {
+                <div class="flex flex-col gap-2">
+                    <label for="price">Price (Max 5 decimals)</label>
+                    <p-inputNumber id="price" formControlName="price" [minFractionDigits]="2" [maxFractionDigits]="5"
+                        placeholder="0.00000" class="w-full"></p-inputNumber>
+
+                    @if (orderForm.errors?.['priceError'] && (orderForm.get('price')?.dirty || orderForm.get('price')?.touched)) {
+                        <p-message severity="error" [text]="orderForm.errors?.['priceError']"></p-message>
+                    }
+                </div>
+            }
+
+            <div class="flex justify-end gap-2 mt-4">
+                <p-button label="Cancel" severity="secondary" routerLink="/trades"></p-button>
+                <p-button label="Place Order" type="submit" [disabled]="orderForm.invalid"></p-button>
+            </div>
+
+        </form>
+    </p-card>
+</div>
